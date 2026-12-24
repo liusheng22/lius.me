@@ -1,0 +1,18 @@
+{{ range .posts.GroupByDate "2006" }}
+<section class="post-year">
+  {{ if $.home }}<h3>{{ .Key }}</h3>{{ else }}<h2>{{ .Key }}</h2>{{ end }}
+  <div>
+    {{ range .Pages.ByDate.Reverse }}
+    <article class="post-row"{{ if not $.home }} data-tags="{{ delimit (.Params.tags | default slice) " " }} {{ delimit (.Params.categories | default slice) " " }}"{{ end }}>
+      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "01-02" }}</time>
+      <div>
+        {{ if $.home }}<h4><a href="{{ .RelPermalink }}">{{ .Title }}</a></h4>
+        {{ else }}<h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>{{ end }}
+        {{ with .Params.description }}<p>{{ . }}</p>{{ end }}
+        {{ if not $.home }}{{ with .Params.categories }}<small>{{ index . 0 }}</small>{{ end }}{{ end }}
+      </div>
+    </article>
+    {{ end }}
+  </div>
+</section>
+{{ end }}

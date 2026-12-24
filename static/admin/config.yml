@@ -25,6 +25,17 @@ collections:
       - { label: 简介, name: description, widget: string, required: false }
       - { label: 分类, name: categories, widget: list, required: false }
       - { label: 标签, name: tags, widget: list, required: false }
+      - label: 专栏
+        name: series
+        widget: select
+        multiple: true
+        required: false
+        options:
+          - { label: wxkit, value: wxkit }
+          - { label: AI Agent 工程, value: ai-agent }
+          - { label: 前端与跨端, value: frontend }
+          - { label: 效率工具, value: tools }
+      - { label: 专栏顺序（可选）, name: series_weight, widget: number, value_type: int, required: false }
       - { label: 正文, name: body, widget: markdown }
 
   - name: treehole_quote

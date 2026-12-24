@@ -1,11 +1,19 @@
 <script>
   document.addEventListener("DOMContentLoaded", () => {
-    document.querySelectorAll('#menu a[href^="http"]').forEach((a) => {
-      a.setAttribute("target", "_blank");
-      a.setAttribute("rel", "noopener noreferrer");
+    document.querySelectorAll("#menu a").forEach((a) => {
+      if (a.hostname && a.hostname !== window.location.hostname) {
+        a.setAttribute("target", "_blank");
+        a.setAttribute("rel", "noopener noreferrer");
+      }
     });
   });
+  window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", (event) => {
+    if (!localStorage.getItem("pref-theme")) {
+      document.documentElement.dataset.theme = event.matches ? "dark" : "light";
+    }
+  });
 </script>
+{{ if eq .Section "treehole" }}
 <style>
   .treehole-card {
     background: var(--entry);
@@ -407,4 +415,13 @@
     margin: 8px 0 0;
     color: var(--secondary);
   }
+  /* 保留手作卡片的色调，避免日期及署名叠加多层透明度。 */
+  .treehole-quote__date, .treehole-card__meta { font-variant-numeric: tabular-nums; }
+  html[data-theme] .treehole-quote .treehole-quote__date,
+  html[data-theme] .treehole-quote .treehole-quote__meta { opacity: 1; }
+  html[data-theme] .treehole-quote--sticky .treehole-quote__date,
+  html[data-theme] .treehole-quote--sticky .treehole-quote__meta { color: inherit; }
+  .treehole-quote--terminal .treehole-quote__date,
+  .treehole-quote--terminal .treehole-quote__meta { color: #a0a0a0 !important; }
 </style>
+{{ end }}

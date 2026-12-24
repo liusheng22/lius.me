@@ -1,4 +1,5 @@
-.post-content img {
+.post-content img,
+.project-media img {
   max-width: 100%;
   height: auto;
   border: 1px solid var(--border);
@@ -7,7 +8,8 @@
   box-sizing: border-box;
 }
 
-.post-content img.zoomable {
+.post-content img.zoomable,
+.project-media img.zoomable {
   cursor: zoom-in;
 }
 

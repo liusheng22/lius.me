@@ -1,0 +1,20 @@
+<p id="no-results" role="status" hidden>没有找到匹配的{{ if eq .Kind "taxonomy" }}专栏{{ else }}文章{{ end }}。</p>
+<script>
+  const search = document.querySelector(".post-search input");
+  const entries = document.querySelectorAll(".post-row, .reading-list li, .series-index > a");
+  function filterEntries() {
+    const query = search.value.trim().toLowerCase();
+    let matches = 0;
+    entries.forEach(entry => {
+      const text = entry.textContent + " " + (entry.dataset.tags || "");
+      entry.hidden = !text.toLowerCase().includes(query);
+      if (!entry.hidden) matches++;
+    });
+    document.querySelectorAll(".post-year").forEach(year => {
+      year.hidden = !year.querySelector(".post-row:not([hidden])");
+    });
+    document.getElementById("no-results").hidden = matches > 0;
+  }
+  search.addEventListener("input", filterEntries);
+  window.addEventListener("pageshow", filterEntries);
+</script>

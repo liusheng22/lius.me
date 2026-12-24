@@ -2,6 +2,7 @@
 title: "让 Gemini Neon 指挥 GPT-6.3 Astra 干活：我做了个 Antigravity 原生插件"
 date: 2026-12-14
 draft: false
+series: ["ai-agent"]
 tags: ["Antigravity", "Gemini Neon", "GPT-6.3 Astra", "Codex", "MCP", "AI Agent"]
 categories: ["AI", "工具"]
 description: "Gemini Neon 规划强、GPT-6.3 Astra 写代码稳。AGY Codex 让 Antigravity 提需求和验收，把实施和只读审查交给本机 Codex：任务有编号，能等一批、能取消、重启找回，改动有清单。模型随便换。"
@@ -19,7 +20,7 @@ description: "Gemini Neon 规划强、GPT-6.3 Astra 写代码稳。AGY Codex 让
 
 AGY Codex 就是冲着这段搬运来的。它不是一个新模型，也不是要把谁换掉——你继续在 Antigravity 里提需求、看结果、做验收，实施和只读审查交给本机 Codex。
 
-![在 Antigravity 里两个 Codex 任务并行跑完测试](https://raw.githubusercontent.com/liusheng22/agy-codex/main/assets/agy-codex-demo.gif)
+![在 Antigravity 里两个 Codex 任务并行跑完测试](/images/projects/agy-codex-demo.gif)
 
 ## 用起来是什么感觉
 

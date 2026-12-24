@@ -1,0 +1,46 @@
+{{ define "main" }}
+<header class="page-header collection">
+  <h1>{{ .Title }}</h1>
+  <div class="filters" role="group" aria-label="筛选项目">
+    {{ range $i, $label := slice "全部" "AI Agent" "工具" "前端" }}
+      <button type="button" aria-pressed="{{ eq $i 0 }}" value="{{ if $i }}{{ $label }}{{ end }}">{{ $label }}</button>
+    {{ end }}
+  </div>
+</header>
+{{ range site.Data.projects }}
+<section class="project-group">
+  <h2>{{ .group }}</h2>
+  <div class="projects {{ .layout }}">
+    {{ range .items }}
+    <article class="project" data-category="{{ .category }}">
+      <div>
+        <h3><a href="{{ (index .links 0).url }}">{{ .name }}</a></h3>
+        <p>{{ .description }}</p>
+        {{ with .stack }}<small>{{ . }}</small>{{ end }}
+      </div>
+      {{ if .demo }}
+      <div class="project-media">
+        <img src="{{ .demo }}" width="1280" height="638" alt="{{ .alt }}">
+      </div>
+      {{ end }}
+      <div class="project-links">
+        {{ range .links }}<a href="{{ .url }}">{{ .name }}</a>{{ end }}
+      </div>
+    </article>
+    {{ end }}
+  </div>
+</section>
+{{ end }}
+<script>
+  const filters = document.querySelectorAll(".filters button");
+  filters.forEach(button => button.addEventListener("click", () => {
+    filters.forEach(item => item.setAttribute("aria-pressed", item === button));
+    document.querySelectorAll(".project").forEach(project => {
+      project.hidden = !!button.value && project.dataset.category !== button.value;
+    });
+    document.querySelectorAll(".project-group").forEach(group => {
+      group.hidden = !group.querySelector(".project:not([hidden])");
+    });
+  }));
+</script>
+{{ end }}

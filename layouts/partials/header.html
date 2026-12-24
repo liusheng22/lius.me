@@ -1,0 +1,13 @@
+<header class="masthead">
+  <a class="wordmark" href="/" accesskey="h">lius.me</a>
+  <nav id="menu" aria-label="主导航">
+    {{ $section := cond (eq .Section "series") "posts" .Section }}
+    {{ range site.Menus.main }}
+      <a href="{{ .URL }}"{{ if eq $section .Identifier }} aria-current="true"{{ end }}>{{ .Name }}{{ if hasPrefix .URL "https://" }}{{ partial "icon.html" "external" }}{{ end }}</a>
+    {{ end }}
+    <button id="theme-toggle" type="button" aria-label="切换主题" accesskey="t">
+      <span id="sun">{{ partial "icon.html" "sun" }}</span>
+      <span id="moon">{{ partial "icon.html" "moon" }}</span>
+    </button>
+  </nav>
+</header>

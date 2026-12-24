@@ -1,74 +1,85 @@
-baseURL = '/'  # 由部署平台通过 --config 覆盖
-languageCode = 'zh-cn'
-title = 'lius'  # 你的站点标题
+baseURL = 'https://lius.me/'
+languageCode = 'zh-CN'
+defaultContentLanguage = 'zh'
+hasCJKLanguage = true
+title = 'lius.me'
 theme = 'PaperMod'
 
-[services]
-  [services.googleAnalytics]
-    ID = 'G-3T25NNYNLG' # GA4 Measurement ID
+[services.googleAnalytics]
+  ID = 'G-3T25NNYNLG'
 
-[security]
-  [security.funcs]
-    getenv = ['^HUGO_', '^CI$', '^GA_MEASUREMENT_ID$']
+[security.funcs]
+  getenv = ['^HUGO_', '^CI$', '^GA_MEASUREMENT_ID$']
 
 [taxonomies]
   tag = 'tags'
   category = 'categories'
+  series = 'series'
+
+[outputFormats.LLMS]
+  baseName = "llms"
+  mediaType = "text/plain"
+  isPlainText = true
+
+[outputs]
+  home = ["HTML", "RSS", "LLMS"]
+
+[markup.highlight]
+  noClasses = false
 
 [params]
-  author = '刘胜'  # 你的名字
-  description = '全栈开发者，专注于前端技术和开源项目。'  # 一句简介
-  
-  # SEO 和网站验证（用于 Google Search Console）
+  author = '刘胜'
+  description = 'Software engineer working on AI Agents & developer tools. Making agents useful in daily work.'
+  images = ["images/og-cover.png"]
+  mainSections = ["posts"]
+  ShowBreadCrumbs = false
+  ShowReadingTime = true
+  ShowShareButtons = false
+  ShowPostNavLinks = true
+  ShowCodeCopyButtons = true
+  ShowRelatedPosts = false
+  ShowToc = true
+  DateFormat = "2006-01-02"
+  defaultTheme = "auto"
+  hideFooter = true # 使用 extend_footer.html 中的站点页脚
+
   [params.analytics.google]
-    SiteVerificationTag = ""  # 在 Google Search Console
-  
-  # Favicon 和网站图标配置
+    SiteVerificationTag = ""
+
   [params.assets]
-    favicon = "favicon.ico"  # 放在 static/ 目录下
+    favicon = "favicon.ico"
     favicon16x16 = "favicon-16x16.png"
     favicon32x32 = "favicon-32x32.png"
     apple_touch_icon = "apple-touch-icon.png"
     safari_pinned_tab = "safari-pinned-tab.svg"
-    theme_color = "#2e2e33"
-    msapplication_TileColor = "#2e2e33"
-  
-  # 极简外观设置
-  ShowBreadCrumbs = false
-  ShowReadingTime = false
-  ShowShareButtons = false
-  ShowPostNavLinks = false
-  ShowCodeCopyButtons = false
-  ShowRelatedPosts = false
-  
-  # 暗黑模式（可选，PaperMod 默认支持）
-  defaultTheme = "auto"  # auto/light/dark
-  
-  # 首页 profile 配置（简洁版：头像 + bio + 链接）
-  # 启用后，首页会显示一个居中的 profile 卡片，包含头像、标题、副标题和按钮
-  [params.profileMode]
-    enabled = true
-    title = "刘胜"  # 显示名字
-    subtitle = "全栈开发者 | 前端工程师"  # 副标题
-    
-    # 头像（放一张你的照片到 static/images/，或用在线 URL）
-    imageUrl = "images/avatar.jpeg"
-    
-    # 导航按钮
-    buttons = [
-      {name = "关于", url = "about/"},
-      {name = "项目", url = "projects/"},
-      {name = "博客", url = "posts/"},
-      {name = "掘金", url = "https://juejin.cn/user/3171444673228840"}
-    ]
+    theme_color = "#1a1a19"
+    msapplication_TileColor = "#1a1a19"
 
-# 社交图标
 [[params.socialIcons]]
   name = "github"
   url = "https://github.com/liusheng22"
   title = "GitHub"
 
-# 菜单（极简导航）
+[[params.socialIcons]]
+  name = "x"
+  url = "https://x.com/liushen03427993"
+  title = "X"
+
+[[params.socialIcons]]
+  name = "juejin"
+  url = "https://juejin.cn/user/3171444673228840"
+  title = "掘金"
+
+[[params.socialIcons]]
+  name = "dcloud"
+  url = "https://ext.dcloud.net.cn/publisher?id=202079"
+  title = "DCloud"
+
+[[params.socialIcons]]
+  name = "email"
+  url = "mailto:black.liusheng@gmail.com"
+  title = "Email"
+
 [[menu.main]]
   identifier = "about"
   name = "关于"
@@ -88,13 +99,7 @@ theme = 'PaperMod'
   weight = 30
 
 [[menu.main]]
-  identifier = "categories"
-  name = "分类"
-  url = "/categories/"
-  weight = 40
-
-[[menu.main]]
   identifier = "github"
   name = "GitHub"
   url = "https://github.com/liusheng22"
-  weight = 50
+  weight = 40

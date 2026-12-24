@@ -1,0 +1,5 @@
+{{ define "main" }}
+{{ partial "blog-header.html" . }}
+{{ partial "post-years.html" (dict "posts" .RegularPages.ByDate.Reverse "home" false) }}
+{{ partial "blog-search.html" . }}
+{{ end }}

@@ -1,0 +1,23 @@
+# {{ site.Title }} · {{ site.Params.author }}
+
+> {{ site.Params.description }}
+
+作者：[刘胜（liusheng）]({{ "about/" | absURL }})，武汉，软件工程师。
+{{ range site.Params.socialIcons }}- [{{ .title }}]({{ .url }})
+{{ end }}
+## 核心项目
+{{ range (index site.Data.projects 0).items }}
+- [{{ .name }}]({{ (index .links 0).url }}): {{ .description }}
+{{- end }}
+
+## 专栏
+{{ range (site.GetPage "/series").Pages.ByWeight }}
+- [{{ .Title }}]({{ .Permalink }})（{{ len .RegularPages }} 篇）: {{ .Description }}
+{{- end }}
+
+## 博客
+{{ $posts := where (site.GetPage "/posts").RegularPages "Draft" false -}}
+{{ range (where $posts "Params.robotsNoIndex" "ne" true).ByDate.Reverse }}
+- [{{ .Title }}]({{ .Permalink }}) · {{ .Date.Format "2006-01-02" }} · {{ with .GetTerms "series" }}{{ range $i, $term := . }}{{ if $i }} / {{ end }}{{ $term.Title }}{{ end }}{{ else }}未归入专栏{{ end }}
+  {{ .Description | default (.Summary | plainify | truncate 120) | replaceRE "\\s+" " " }}
+{{ end }}

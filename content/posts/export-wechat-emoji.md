@@ -2,6 +2,7 @@
 title: "export-wechat-emoji：一键把微信收藏表情包导出来（方便导入飞书/企微/钉钉）"
 date: 2026-01-19
 draft: false
+series: ["tools"]
 tags: ["微信", "表情包", "飞书", "企微", "钉钉", "Tauri", "macOS"]
 categories: ["微信", "macOS"]
 description: "一个 macOS 小工具：自动读取本机微信收藏表情包并批量导出到本地，按 50 张分组，方便导入飞书/企微/钉钉，也可以用来备份。"

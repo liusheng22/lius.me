@@ -1,0 +1,9 @@
+{{ $posts := site.GetPage "/posts" }}
+{{ $series := site.GetPage "/series" }}
+<nav class="filters series-tabs" aria-label="文章与专栏">
+  <a href="{{ $posts.RelPermalink }}"{{ if eq .RelPermalink $posts.RelPermalink }} aria-current="page"{{ end }}>全部文章 <small>{{ len $posts.RegularPages }}</small></a>
+  {{ range $series.Pages.ByWeight }}
+    <a href="{{ .RelPermalink }}"{{ if eq $.RelPermalink .RelPermalink }} aria-current="page"{{ end }}>{{ .Title }} <small>{{ len .RegularPages }}</small></a>
+  {{ end }}
+  <a href="{{ $series.RelPermalink }}"{{ if eq .RelPermalink $series.RelPermalink }} aria-current="page"{{ end }}>专栏总览</a>
+</nav>

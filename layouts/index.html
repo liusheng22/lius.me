@@ -1,0 +1,45 @@
+{{ define "main" }}
+<div class="intro">
+  <div class="byline">
+    <img src="/images/avatar.jpeg" width="60" height="60" alt="">
+    <h1>刘胜 <span>liusheng</span></h1>
+  </div>
+  <p lang="en">Software engineer working on AI Agents &amp; developer tools.<br>
+    <span>Making agents useful in daily work.</span>
+  </p>
+  <nav class="social-row" aria-label="社交与联系">
+    {{ range site.Params.socialIcons }}
+      <a href="{{ .url }}"{{ if eq .name "x" }} aria-label="X @lius" title="X @lius"{{ else if eq .name "email" }} title="black.liusheng@gmail.com"{{ end }}>{{ partial "icon.html" .name }}{{ if eq .name "x" }}@lius{{ else }}{{ .title }}{{ end }}</a>
+    {{ end }}
+  </nav>
+</div>
+<section>
+  <div class="section-heading">
+    <h2>主力项目</h2>
+    <a href="/projects/">全部项目 {{ partial "icon.html" "next" }}</a>
+  </div>
+  <div class="featured">
+    {{ $projects := slice }}
+    {{ range site.Data.projects }}{{ $projects = $projects | append .items }}{{ end }}
+    {{ range first 4 $projects }}
+      <a href="{{ (index .links 0).url }}">
+        <h3>{{ .name }}{{ partial "icon.html" "external" }}</h3>
+        <p>{{ .description }}</p>
+      </a>
+    {{ end }}
+  </div>
+</section>
+{{ $posts := (site.GetPage "/posts").RegularPages.ByDate.Reverse }}
+<section class="latest">
+  <div class="section-heading">
+    <h2>最近文章</h2>
+    <a href="/posts/">全部文章 ({{ len $posts }}) {{ partial "icon.html" "next" }}</a>
+  </div>
+  <nav class="column-links" aria-label="专栏">
+    <span class="column-label">专栏</span>
+    {{ range (site.GetPage "/series").Pages.ByWeight }}<a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}
+    <a href="/series/">全部专栏 {{ partial "icon.html" "next" }}</a>
+  </nav>
+  {{ partial "post-years.html" (dict "posts" (first 6 $posts) "home" true) }}
+</section>
+{{ end }}

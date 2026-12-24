@@ -1,0 +1,12 @@
+{{ range .GetTerms "series" }}
+<nav class="post-series" aria-label="{{ .Title }}专栏">
+  <h2>所属专栏 · <a href="{{ .RelPermalink }}">{{ .Title }}</a> <small>（共 {{ len .RegularPages }} 篇）</small></h2>
+  {{ partial "reading-list.html" (dict "term" . "current" $.RelPermalink) }}
+  <a href="{{ .RelPermalink }}">查看专栏全部文章 {{ partial "icon.html" "next" }}</a>
+  <a href="/series/">全部专栏</a>
+</nav>
+{{ end }}
+<nav class="paginav" aria-label="相邻文章">
+  {{ with .NextInSection }}<a class="prev" href="{{ .RelPermalink }}"><span class="title">上一篇</span><br>{{ .Title }}</a>{{ end }}
+  {{ with .PrevInSection }}<a class="next" href="{{ .RelPermalink }}"><span class="title">下一篇</span><br>{{ .Title }}</a>{{ end }}
+</nav>

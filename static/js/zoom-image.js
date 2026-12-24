@@ -8,7 +8,7 @@
   }
 
   onReady(function () {
-    var imgs = document.querySelectorAll(".post-content img");
+    var imgs = document.querySelectorAll(".post-content img, .project-media img");
     if (!imgs.length) return;
 
     var overlay = document.createElement("div");

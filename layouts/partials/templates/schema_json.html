@@ -1,33 +1,14 @@
-{{- $publisherType := (site.Params.schema.publisherType | default "Organization") -}}
-{{- $publisherName := site.Title -}}
-{{- $publisherLogo := (site.Params.assets.favicon | default "favicon.ico" | absURL) -}}
+{{- $person := dict
+  "@type" "Person"
+  "name" site.Params.author
+  "alternateName" "liusheng"
+  "url" site.Home.Permalink
+  "image" ("images/avatar.jpeg" | absURL)
+  "sameAs" (slice "https://github.com/liusheng22" "https://x.com/liushen03427993" "https://juejin.cn/user/3171444673228840")
+-}}
 
 {{- if .IsHome -}}
-  {{- $sameAs := slice -}}
-  {{- if site.Params.schema.sameAs -}}
-    {{- range site.Params.schema.sameAs -}}
-      {{- $sameAs = $sameAs | append (trim . " ") -}}
-    {{- end -}}
-  {{- else -}}
-    {{- range site.Params.SocialIcons -}}
-      {{- $sameAs = $sameAs | append (trim .url " ") -}}
-    {{- end -}}
-  {{- end -}}
-
-  {{- $data := dict
-    "@context" "https://schema.org"
-    "@type" ($publisherType | title)
-    "name" $publisherName
-    "url" site.Home.Permalink
-    "description" (site.Params.description | plainify | truncate 180)
-    "sameAs" $sameAs
-  -}}
-  {{- if eq $publisherType "Person" -}}
-    {{- $data = merge $data (dict "image" $publisherLogo) -}}
-  {{- else -}}
-    {{- $data = merge $data (dict "logo" $publisherLogo) -}}
-  {{- end -}}
-
+  {{- $data := merge $person (dict "@context" "https://schema.org" "description" site.Params.description) -}}
 <script type="application/ld+json">{{ $data | jsonify | safeJS }}</script>
 
 {{- else if .IsPage -}}
@@ -61,13 +42,9 @@
     "keywords" $keywords
     "datePublished" (.PublishDate.Format "2006-01-02T15:04:05Z07:00")
     "dateModified" (.Lastmod.Format "2006-01-02T15:04:05Z07:00")
-    "inLanguage" (.Language.Lang | default "zh-cn")
+    "inLanguage" site.Language.LanguageCode
     "mainEntityOfPage" (dict "@type" "WebPage" "@id" .Permalink)
-    "publisher" (dict
-      "@type" ($publisherType | title)
-      "name" $publisherName
-      "logo" (dict "@type" "ImageObject" "url" $publisherLogo)
-    )
+    "publisher" $person
   -}}
 
   {{- if gt (len $authors) 0 -}}
@@ -80,6 +57,7 @@
   {{- $data := dict
     "@context" "https://schema.org"
     "@type" "WebPage"
+    "publisher" $person
     "name" (.Title | plainify)
     "url" .Permalink
   -}}

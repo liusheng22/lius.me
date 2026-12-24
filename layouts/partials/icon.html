@@ -1,0 +1,13 @@
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+  {{- if eq . "external" -}}<path d="M6 18 18 6M6 6h12v12"/>
+  {{- else if eq . "next" -}}<path d="M3 12h18m-7-7 7 7-7 7"/>
+  {{- else if eq . "sun" -}}<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>
+  {{- else if eq . "moon" -}}<path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z"/>
+  {{- else if eq . "search" -}}<circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
+  {{- else if eq . "github" -}}<path d="M9 22v-3c-4 1-4-2-6-2m12 5v-4a3 3 0 0 0-1-2.3C18 15 21 13.6 21 9a6 6 0 0 0-1.6-4.1A5 5 0 0 0 19 1.8s-1.5-.3-4.3 1.5a15 15 0 0 0-5.4 0C6.5 1.5 5 1.8 5 1.8a5 5 0 0 0-.4 3.1A6 6 0 0 0 3 9c0 4.6 3 6 7 6.7a3 3 0 0 0-1 2.3v2"/>
+  {{- else if eq . "x" -}}<path d="M3 3h5l13 18h-5L3 3Zm0 18 7.5-8.5M14 10l6-7"/>
+  {{- else if eq . "juejin" -}}<path d="m2 13 10 7 10-7M5 8.5l7 5 7-5m-10-3 3-2 3 2-3 2z"/>
+  {{- else if eq . "dcloud" -}}<path d="M7 19a5 5 0 0 1-1-10 7 7 0 0 1 13.6 2A4 4 0 0 1 18 19Z"/>
+  {{- else if eq . "email" -}}<rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/>
+  {{- end -}}
+</svg>

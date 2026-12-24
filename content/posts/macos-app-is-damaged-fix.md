@@ -2,6 +2,7 @@
 title: "macOS 提示「已损坏，无法打开」怎么办？（Gatekeeper 解决办法）"
 date: 2026-01-20
 draft: false
+series: ["tools"]
 tags: ["macOS", "Gatekeeper", "应用安装", "安全"]
 categories: ["macOS"]
 description: "安装第三方 App 时遇到「xxx 已损坏，无法打开。你应该将它移到废纸篓。」的常见解决办法：右键打开、隐私与安全允许、移除 quarantine 等。"

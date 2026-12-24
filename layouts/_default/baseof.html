@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="{{ site.Language.LanguageCode }}" dir="{{ .Language.LanguageDirection | default "auto" }}" data-theme="{{ site.Params.defaultTheme | default "auto" }}">
+<head>
+  {{- partial "head.html" . }}
+</head>
+<body id="top"{{ if not .IsPage }} class="list"{{ end }}>
+  {{ partial "header.html" . }}
+  <main class="main">
+    {{- block "main" . }}{{ end }}
+  </main>
+  {{ partialCached "footer.html" . .Layout .Kind (.Param "hideFooter") (.Param "ShowCodeCopyButtons") }}
+</body>
+</html>

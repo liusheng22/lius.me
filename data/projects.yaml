@@ -1,0 +1,70 @@
+- group: 精选项目
+  layout: lead
+  items:
+    - name: wxkit
+      category: AI Agent
+      description: AI Agent 的微信工具箱：查询聊天、朋友圈、收藏、媒体与微信年度报告。
+      demo: /images/projects/wxkit-mcp-demo.gif
+      alt: Codex 通过 wxkit 汇总微信群聊与客户反馈
+      links:
+        - { name: GitHub, url: "https://github.com/liusheng22/wxkit" }
+        - { name: 专栏文章, url: "/series/wxkit/" }
+        - { name: 深度介绍, url: "/posts/wxkit-rust-wechat-agent-toolkit/" }
+        - { name: 年度报告示例, url: "https://github.com/liusheng22/wxkit/blob/main/docs/guides/annual-report-examples.md" }
+    - name: agy-codex
+      category: AI Agent
+      description: Antigravity 原生插件 & MCP：让 Gemini 与 Codex 协同完成规划、实现与审查。
+      demo: /images/projects/agy-codex-demo.gif
+      alt: Gemini 通过 agy-codex 调用 Codex 协同规划、实现与审查
+      links:
+        - { name: GitHub, url: "https://github.com/liusheng22/agy-codex" }
+        - { name: PyPI, url: "https://pypi.org/project/agy-codex/" }
+        - { name: Glama, url: "https://glama.ai/mcp/servers/liusheng22/agy-codex" }
+        - { name: 深度介绍, url: "/posts/antigravity-codex-mcp-bridge/" }
+    - name: skills
+      category: AI Agent
+      description: 自用 Agent Skills，包含 wxkit 配套 skill、影视级 PPT skill 与 HyperFrames 视频制作等。
+      links:
+        - { name: GitHub, url: "https://github.com/liusheng22/skills" }
+        - { name: 演示示例, url: "https://last-invention.vercel.app" }
+- group: 更多项目
+  layout: tools
+  items:
+    - name: export-wechat-emoji
+      category: 工具
+      description: 批量导出微信收藏表情包，提供 macOS / Windows 桌面客户端与 CLI。
+      stack: Tauri + React + Rust
+      links:
+        - { name: GitHub, url: "https://github.com/liusheng22/export-wechat-emoji" }
+        - { name: 介绍文章, url: "/posts/export-wechat-emoji/" }
+    - name: uniapp-video-player
+      category: 前端
+      description: 突破原生层级限制的 uni-app 视频播放器组件，支持 Vue 2 / Vue 3。
+      links:
+        - { name: GitHub, url: "https://github.com/liusheng22/uniapp-video-player" }
+        - { name: DCloud 插件市场, url: "https://ext.dcloud.net.cn/plugin?id=19654" }
+        - { name: npm, url: "https://www.npmjs.com/package/uniapp-video-player" }
+    - name: Nonsense UI
+      category: 前端
+      description: 制造交互障碍的 Vue 3 荒诞组件实验室。
+      links:
+        - { name: 在线文档, url: "https://nonsense-ui.vercel.app/" }
+        - { name: GitHub, url: "https://github.com/liusheng22/nonsense-ui" }
+        - { name: npm, url: "https://www.npmjs.com/package/nonsense-ui" }
+        - { name: 介绍文章, url: "/posts/nonsense-ui-introduction/" }
+    - name: uni-global-component-inject
+      category: 前端
+      description: uni-app (App) 全局组件注入工具（Vue 2 / Vue 3）
+      links:
+        - { name: GitHub, url: "https://github.com/liusheng22/uni-global-component-inject" }
+        - { name: 介绍文章, url: "/posts/uni-global-component-inject/" }
+    - name: uView Plus
+      category: 前端
+      description: uView Plus 移动端组件库离线文档站
+      links:
+        - { name: 在线文档, url: "https://uview-plus-free.vercel.app/" }
+    - name: Flyio.js
+      category: 前端
+      description: Flyio.js Promise HTTP 请求库在线文档站
+      links:
+        - { name: 在线文档, url: "https://flyio-js.vercel.app/doc/flyio/readme" }

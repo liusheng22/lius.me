@@ -1,0 +1,9 @@
+{{ define "main" }}
+{{ partial "blog-header.html" . }}
+<header class="series-header">
+  <h2>{{ .Title }} <small>{{ len .RegularPages }} 篇</small></h2>
+  <p>{{ .Description }}</p>
+</header>
+{{ partial "reading-list.html" (dict "term" .) }}
+{{ partial "blog-search.html" . }}
+{{ end }}

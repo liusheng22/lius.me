@@ -2,6 +2,7 @@
 title: "uni-app (App) 的全局组件注入工具（Vue2/Vue3 都支持）"
 date: 2026-01-21
 draft: false
+series: ["frontend"]
 tags: ["uni-app", "Vue2", "Vue3", "Webpack", "Vite", "插件", "工程化"]
 categories: ["uni-app"]
 description: "一个 uni-app 全局组件注入工具：用 pages.json 配置，把指定组件自动注入到所有页面（可按平台生效、可排除页面），同时支持 Vue2(Webpack) 和 Vue3(Vite)。"

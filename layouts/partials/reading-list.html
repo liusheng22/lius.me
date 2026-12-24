@@ -1,0 +1,11 @@
+<ol class="reading-list">
+  {{ range $index, $article := .term.RegularPages }}
+    <li data-order="{{ printf "%02d" (add $index 1) }}"{{ if not $.current }} data-tags="{{ delimit (.Params.tags | default slice) " " }} {{ delimit (.Params.categories | default slice) " " }}"{{ end }}>
+      <a href="{{ .RelPermalink }}"{{ if eq .RelPermalink $.current }} aria-current="page"{{ end }}>{{ .Title }}</a>
+      {{ if not $.current }}
+        {{ with .Description }}<p>{{ . }}</p>{{ end }}
+        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
+      {{ end }}
+    </li>
+  {{ end }}
+</ol>

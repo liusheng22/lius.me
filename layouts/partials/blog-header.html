@@ -1,0 +1,15 @@
+{{ $posts := site.GetPage "/posts" }}
+{{ $placeholder := "搜索文章或标签" }}
+{{ if eq .Kind "term" }}{{ $placeholder = "搜索本专栏文章" }}{{ end }}
+{{ if eq .Kind "taxonomy" }}{{ $placeholder = "搜索专栏" }}{{ end }}
+<header class="page-header collection blog-header">
+  <div>
+    <h1>{{ $posts.Title }}</h1>
+    <p>{{ $posts.Description }}</p>
+  </div>
+  <label class="post-search">
+    {{ partial "icon.html" "search" }}
+    <input type="search" placeholder="{{ $placeholder }}" aria-label="{{ $placeholder }}">
+  </label>
+</header>
+{{ partial "series-tabs.html" . }}
